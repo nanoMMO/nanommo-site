@@ -3,8 +3,8 @@ function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
 gtag('config', "G-35TS0K7JQH");</script><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>MMO zones and portals in C++ with raylib | nanoMMO</title><meta name="description" content="Each world gets a second land, the Ashlands, with a gate from the Meadows, and each land a look of its own, as data."><link rel="canonical" href="https://nanommo.nenuadrian.com/ep022-lands/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="nanoMMO" href="/rss.xml"><link rel="sitemap" href="/sitemap.xml"><meta name="theme-color" content="#0b0507"><meta property="og:site_name" content="nanoMMO"><meta property="og:type" content="video.episode"><meta property="og:title" content="MMO zones and portals in C++ with raylib"><meta property="og:description" content="Each world gets a second land, the Ashlands, with a gate from the Meadows, and each land a look of its own, as data."><meta property="og:url" content="https://nanommo.nenuadrian.com/ep022-lands/"><meta property="og:locale" content="en_GB"><meta property="og:image" content="https://nanommo.nenuadrian.com/thumbs/ep022-lands.1245b51743.jpg"><meta property="og:image:alt" content="MMO zones and portals in C++ with raylib | Building nanoMMO"><meta name="twitter:card" content="summary_large_image"><style>:root{--bg:#0b0507;--bg-rgb:11 5 7;--surface:#150608;--surface-2:#21070b;--line:#33090f;--shadow:#4c0b14;--text:#f3e9dc;--heading:#ffffff;--prose:#e4d7cc;--muted:#b49f98;--faint:#917773;--ember:#ff5a3c;--ember-2:#ffa04a;--on-ember:#150608;--code:#4FC1FF;--font-display:"Jersey 15", var(--font-ui);--font-ui:"Inter", -apple-system, 'Helvetica Neue', sans-serif;--font-mono:"JetBrains Mono", Menlo, monospace;--font-hand:"Caveat", 'Comic Sans MS', cursive}</style><style>/* nanoMMO's site on top of aphrodite's: the pixel look's colours, and the game's own interface
    (client/theme.h): the faces it's set in, Cinzel for titles in carved gold capitals and Alegreya
-   Sans for what's read, and its panels, dark, with their corners cut, a red glow under the title,
-   trimmed in brass with a thin light inside. The home page's dev log
+   Sans for what's read, and its panels, one dark colour with their corners cut, trimmed in brass
+   with a thin light inside. The home page's dev log
    and Design choices (site/components/) are made of these; the rest of the site wears them too. */
 @import url('https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Cinzel:wght@700&display=swap');
 
@@ -71,9 +71,9 @@ body {
   transform: translate(-50%, -50%) rotate(45deg);
 }
 
-/* A panel: brass behind, the dark inside it a pixel in, both with their corners cut, a red glow
-   under the top, a fine grain, and a bevel: light along the top inside, shade along the bottom.
-   Clipping takes the outline round the cuts. */
+/* A panel: brass behind, and the dark inside it a pixel in, one solid colour (Adrian, 2026-12-13,
+   in place of a red glow under the top, a fine grain and shade along the bottom), both with their
+   corners cut and a thin light along the inside. Clipping takes the outline round the cuts. */
 .hud,
 .step,
 .topic,
@@ -94,14 +94,10 @@ body {
   inset: 1px;
   z-index: -1;
   clip-path: polygon(calc(var(--cut) - 0.5px) 0, calc(100% - var(--cut) + 0.5px) 0, 100% calc(var(--cut) - 0.5px), 100% calc(100% - var(--cut) + 0.5px), calc(100% - var(--cut) + 0.5px) 100%, calc(var(--cut) - 0.5px) 100%, 0 calc(100% - var(--cut) + 0.5px), 0 calc(var(--cut) - 0.5px));
-  background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 0.92 0 0 0 0 0.85 0 0 0 0.055 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
-    radial-gradient(ellipse 70% 46px at 50% 0, rgb(148 18 31 / 0.5), transparent 100%),
-    linear-gradient(180deg, var(--coal), var(--night));
+  background: var(--coal);
   box-shadow:
     inset 0 0 0 1px rgb(255 243 196 / 0.07),
-    inset 0 1px 0 1px rgb(255 243 196 / 0.08),
-    inset 0 -24px 36px -12px rgb(0 0 0 / 0.45);
+    inset 0 1px 0 1px rgb(255 243 196 / 0.08);
 }
 a.hud:hover,
 .topic:hover,
