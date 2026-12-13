@@ -36,38 +36,10 @@
         color: var(--fg);
         font: 16px/1.5 system-ui, -apple-system, 'Segoe UI', sans-serif;
       }
-      header,
-      footer {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px 20px;
-        align-items: baseline;
-        padding: 12px 16px;
-      }
-      header {
-        justify-content: space-between;
-      }
-      a {
-        color: var(--fg);
-      }
-      .title {
-        font-weight: 700;
-      }
-      footer {
-        color: var(--muted);
-        font-size: 0.95rem;
-      }
-      /* The game keeps 16:9 and takes what the header and footer leave. */
-      main {
-        flex: 1;
-        min-height: 0;
-        display: grid;
-        place-items: center;
-      }
+      /* The game fills the window, as in the game's own page (client/web/shell.html). */
       .game {
-        position: relative;
-        width: min(100%, calc((100vh - 110px) * 16 / 9));
-        aspect-ratio: 16 / 9;
+        position: fixed;
+        inset: 0;
         background: #000;
       }
       canvas {
@@ -85,34 +57,24 @@
         text-align: center;
         color: var(--muted);
       }
-      footer {
-        display: block;
-        text-align: center;
-      }
     </style>
   </head>
   <body>
-    <header>
-      <a href="/">← nanoMMO</a>
-      <span class="title">Offline, in your browser</span>
-    </header>
-    <main>
-      <div class="game">
+    <div class="game">
         <canvas id="canvas" tabindex="-1" oncontextmenu="event.preventDefault()"></canvas>
         <div id="status">Loading…</div>
-      </div>
-    </main>
-    <footer>
-      The game's own C++ client, built as WebAssembly, running the world's rules in this page: one
-      player, nothing saved. How it's made:
-      <a href="/ep076-client-in-browser/">episodes 76</a>, <a href="/ep077-world-library/">77</a> and
-      <a href="/ep078-offline-play/">78</a>.
-    </footer>
+    </div>
     <script>
+      // The build's commit, which scripts/play-page.sh writes here, goes on the three files' addresses,
+      // so a cache can't hand the page one file of a new build with another of the last one.
+      var build = '5952e58373c3';
       var statusLine = document.getElementById('status');
       var canvas = document.getElementById('canvas');
       var Module = {
         canvas: canvas,
+        locateFile: function (path) {
+          return path + '?v=' + build;
+        },
         print: function (text) {
           console.log(text);
         },
@@ -136,6 +98,14 @@
         Module.setStatus('The game stopped: the browser console says why.');
       });
     </script>
-    <script async src="nanommo_client.js" onerror="Module.setStatus('The game isn\'t here yet: it arrives with episode 78.')"></script>
+    <script>
+      var script = document.createElement('script');
+      script.async = true;
+      script.src = 'nanommo_client.js?v=' + build;
+      script.onerror = function () {
+        Module.setStatus("The game isn't here yet: it arrives with episode 78.");
+      };
+      document.body.appendChild(script);
+    </script>
   </body>
 </html>
