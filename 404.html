@@ -49,26 +49,27 @@ body {
   filter: drop-shadow(0 2px 0 rgb(0 0 0 / 0.85));
 }
 
-/* Under a title: a line that fades in from its ends, with a diamond in its middle. The line is a
-   border, as a border keeps at least one pixel at any zoom, where a 1px background can round away
-   (under Architecture at 90%, 2026-11-25). */
-.hud-rule {
-  position: relative;
-  height: 0;
-  margin: 10px 0 0;
-  border-top: 1px solid transparent;
-  border-image: linear-gradient(90deg, transparent, var(--brass) 20%, var(--gold-dark) 50%, var(--brass) 80%, transparent) 1;
+/* Under a title: a brace as wide as the line it replaced, its point up at the title and a diamond
+   on the point (Adrian, 2026-12-13). Its ends and its point are drawn at a fixed size, and the
+   lines between them stretch, so the curves stay crisp at each width. */
+:root {
+  --brace-under:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='26' viewBox='0 0 48 26'%3E%3Cpath d='M0 15.75H10C17 15.75 21.5 13.5 24 7.5C26.5 13.5 31 15.75 38 15.75H48' fill='none' stroke='%23c98a12' stroke-width='1.5' stroke-linecap='round'/%3E%3Cpath d='M24 1 29.5 6.5 24 12 18.5 6.5Z' fill='%23ffd34d' stroke='%230b0507' stroke-width='1'/%3E%3C/svg%3E") center top / 48px 26px no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='26' viewBox='0 0 14 26'%3E%3Cpath d='M14 15.75H10C4 15.75 0.75 18.5 0.75 25' fill='none' stroke='%23c98a12' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") left top / 14px 26px no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='26' viewBox='0 0 14 26'%3E%3Cpath d='M0 15.75H4C10 15.75 13.25 18.5 13.25 25' fill='none' stroke='%23c98a12' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") right top / 14px 26px no-repeat,
+    linear-gradient(var(--gold-dark), var(--gold-dark)) left 14px top 15px / calc(50% - 38px) 1.5px no-repeat,
+    linear-gradient(var(--gold-dark), var(--gold-dark)) right 14px top 15px / calc(50% - 38px) 1.5px no-repeat;
+  --brace-left:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='56' viewBox='0 0 28 56'%3E%3Cpath d='M18.75 0V12C18.75 21 16 26 10 28C16 30 18.75 35 18.75 44V56' fill='none' stroke='%23c98a12' stroke-width='1.5' stroke-linecap='round'/%3E%3Cpath d='M6.5 22.5 12 28 6.5 33.5 1 28Z' fill='%23ffd34d' stroke='%230b0507' stroke-width='1'/%3E%3C/svg%3E") left center / 28px 56px no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='20' viewBox='0 0 28 20'%3E%3Cpath d='M27.25 0.75C21.5 0.75 18.75 4 18.75 10V20' fill='none' stroke='%23c98a12' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") left top / 28px 20px no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='20' viewBox='0 0 28 20'%3E%3Cpath d='M18.75 0V10C18.75 16 21.5 19.25 27.25 19.25' fill='none' stroke='%23c98a12' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") left bottom / 28px 20px no-repeat,
+    linear-gradient(var(--gold-dark), var(--gold-dark)) left 18px top 20px / 1.5px calc(50% - 48px) no-repeat,
+    linear-gradient(var(--gold-dark), var(--gold-dark)) left 18px bottom 20px / 1.5px calc(50% - 48px) no-repeat;
 }
-.hud-rule::after {
-  content: '';
-  position: absolute;
-  left: 50%;
-  top: -0.5px;
-  width: 9px;
-  height: 9px;
-  background: var(--gold);
-  border: 1px solid var(--night);
-  transform: translate(-50%, -50%) rotate(45deg);
+.hud-rule {
+  height: 26px;
+  margin: 4px 0 0;
+  background: var(--brace-under);
 }
 
 /* A panel: brass behind, and the dark inside it a pixel in, one solid colour (Adrian, 2026-12-13,
@@ -203,8 +204,7 @@ body {
   background: #0c0608;
 }
 
-/* Each section the same: its title centred, the line with a diamond under it, and the same room
-   above it. */
+/* Each section the same: its title centred, the brace under it, and the same room above it. */
 .block {
   padding-block: clamp(64px, 8vw, 104px) 0 !important;
 }
@@ -217,11 +217,9 @@ body {
   content: '';
   display: block;
   width: min(760px, 100%);
-  height: 11px;
-  margin: 14px auto 0;
-  background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M6 0.8 11.2 6 6 11.2 0.8 6Z' fill='%23ffd34d' stroke='%230b0507' stroke-width='1'/%3E%3C/svg%3E") center / 11px 11px no-repeat,
-    linear-gradient(90deg, transparent, var(--brass) 20%, var(--gold-dark) 50%, var(--brass) 80%, transparent) center / 100% 1px no-repeat;
+  height: 26px;
+  margin: 8px auto 0;
+  background: var(--brace-under);
 }
 .head {
   flex-direction: column;
@@ -237,10 +235,8 @@ body {
 }
 
 /* Motion, kept small: cards and topics rise a little when pointed at, without a glow (Adrian,
-   2026-12-13), the dev
-   log's rows slide, its older episodes open smoothly, the nodes on its line catch the light now and
-   then, and sections rise into place as they scroll in. None of it for anyone who asks for less
-   motion. */
+   2026-12-13), the dev log's rows slide, its older episodes open smoothly, and sections rise into
+   place as they scroll in. None of it for anyone who asks for less motion. */
 :root {
   interpolate-size: allow-keywords;
 }
@@ -262,25 +258,6 @@ body {
 .devlog details[open]::details-content {
   block-size: auto;
 }
-@keyframes glint {
-  0%,
-  90%,
-  100% {
-    filter: brightness(1);
-  }
-  94% {
-    filter: brightness(1.7) drop-shadow(0 0 6px rgb(255 211 77 / 0.9));
-  }
-}
-.devlog .entry:nth-child(4n + 1) .node {
-  animation: glint 7s ease-in-out infinite;
-}
-.devlog .entry:nth-child(8n + 1) .node {
-  animation-delay: 2.3s;
-}
-.devlog .entry:nth-child(12n + 1) .node {
-  animation-delay: 4.6s;
-}
 @keyframes rise {
   from {
     opacity: 0;
@@ -301,7 +278,6 @@ body {
   .cards > li,
   #by-topic ~ .topics > li,
   .devlog .entry,
-  .devlog .node,
   .choices .panel,
   .devlog details::details-content {
     animation: none !important;
