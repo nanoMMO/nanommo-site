@@ -13,21 +13,17 @@ bases { faction: 1 x: 0 z: -40 }
 bases { faction: 2 x: 34.6 z: 20 }
 bases { faction: 3 x: -34.6 z: 20 }
 
-# Four standards, named after the legions' before the eagle stood for them
-# all: the Eagle in the middle, 40 metres from each base, and one between each
-# two bases, 28 metres out and 35.5 from both, the Wolf between Concordia's and
-# Fortuna's, the Horse between Fortuna's and Victoria's and the Boar between
-# Victoria's and Concordia's. A Warden of Mars holds each as Campus Martius
-# opens, and the faction that beats it has a Guardian hold it for them.
+# Four standards named after the legions' before the eagle, the Eagle in the
+# middle, 40 m from each base, and three 28 m out between bases, 35.5 m from
+# both. A Warden of Mars holds each, then a Guardian of whoever beats it.
 points { id: 1 name: "Eagle" x: 0 z: 0 warden: 5 guardian: 6 }
 points { id: 2 name: "Wolf" x: 24.2 z: -14 warden: 5 guardian: 6 }
 points { id: 3 name: "Horse" x: 0 z: 28 warden: 5 guardian: 6 }
 points { id: 4 name: "Boar" x: -24.2 z: -14 warden: 5 guardian: 6 }
 
-# Three towers by each base, 8 metres from it towards the field's middle and
-# 50 degrees apart, so that its dead come back beside them to defend them.
-# Another faction takes one by beating it, and a base whose towers have all
-# fallen is broken.
+# Three towers by each base, 8 m towards the middle and 50 degrees apart, where
+# its dead come back to defend them. Another faction takes one by beating it,
+# and a base whose towers have all fallen is broken.
 towers { faction: 1 x: 0 z: -32 kind: 7 }
 towers { faction: 1 x: 6.1 z: -34.9 kind: 7 }
 towers { faction: 1 x: -6.1 z: -34.9 kind: 7 }
@@ -68,12 +64,9 @@ factions {
 # proto-file: content/figures.proto
 # proto-message: nanommo.figures.Figures
 
-# A player is a person under what they wear: a limb for each bone of the arms
-# and the legs, a flat one for each foot, a ball for each hand, the chest, the
-# belly, the hips and the neck, and a ball for the head, with two eyes. Each
-# part is placed on the rig as it stands with its arms out to the sides (see
-# rig.txtpb). Every part but the eyes is white, which takes on the player's
-# skin.
+# A player is a person under their clothes, a limb per arm and leg bone, flat
+# feet, ball hands, chest, belly, hips, neck and a two-eyed head, on the
+# arms-out rig of rig.txtpb. All but the eyes are white, taking the skin colour.
 
 # The arm, from the shoulder to the elbow, then to the wrist, a little thinner
 # at each, and the hand, a little past the wrist along the arm.
@@ -328,6 +321,7 @@ items {
     icon: 0xF715
   }
 }
+# --8<-- [start:potion]
 items {
   id: 2
   name: "Health Potion"
@@ -337,15 +331,23 @@ items {
     cooldown_ms: 10000
   }
   look {
+    # A round flask of the red, under a neck of glass and a cork.
+    flask { liquid: 0xE04848FF }
+    length: 0.25
+    grip: 0.5
     icon: 0xF0C3
     tint: 0xE04848FF
   }
 }
+# --8<-- [end:potion]
 items {
   id: 3
   name: "Bone"
   stack: 50
   look {
+    bone { color: 0xE8E0C8FF }
+    length: 0.35
+    grip: 0.5
     icon: 0xF5D7
     tint: 0xE8E0C8FF
   }
@@ -713,6 +715,7 @@ items {
     }
   }
 }
+# --8<-- [start:bone-sword]
 items {
   id: 13
   name: "Bone Sword"
@@ -730,13 +733,18 @@ items {
       guard: 0.2
       droop: 0.03
       wraps: 5
+      # Bone white, with a paler edge, an ivory hilt and a leather grip.
+      steel: 0xE6DDC6FF
+      edge: 0xF6F1E4FF
+      hilt: 0xC2B596FF
+      wrap: 0x5C4838FF
     }
     length: 1.1
     grip: 0.1667
     icon: 0xF715
-    tint: 0xE8E0C8FF
   }
 }
+# --8<-- [end:bone-sword]
 # proto-file: content/monsters.proto
 # proto-message: nanommo.monsters.Monsters
 
@@ -1511,12 +1519,10 @@ bodies {
 # proto-file: content/npcs.proto
 # proto-message: nanommo.npcs.Npcs
 
-# Each is a person, like the players, with a skin and hair from the figures
-# file's lists. Their hairs, by place: 0 short, 1 long, 2 tied in a tail, 3
-# short with a beard, 4 bald with a beard, 5 bald. What they wear is items: 1
-# the Sword, 4 the Leather Cap, 5 the Leather Tunic, 6 the Ash Blade, 7 the Ash
-# Buckler, 8 the Linen Shirt, which comes in the look's colour, 9 the Cloth
-# Trousers, 10 the Plain Shoes and 11 the Leather Boots.
+# People like the players, with skin and hair from the figures file. Hairs are 0
+# short, 1 long, 2 tail, 3 short and bearded, 4 bald and bearded, 5 bald, and
+# items 1 Sword, 4 Leather Cap, 5 Leather Tunic, 6 Ash Blade, 7 Ash Buckler, 8
+# Linen Shirt (look colour), 9 Cloth Trousers, 10 Plain Shoes, 11 Leather Boots.
 kinds {
   id: 1
   name: "Guard"
@@ -1713,13 +1719,9 @@ recipes {
 # proto-file: content/rig.proto
 # proto-message: nanommo.rig.Rig
 
-# The skeleton every person is built on, about 1.8 metres tall, standing with
-# its arms out to the sides: the hips, which carry the rest, three joints up
-# the spine, then the neck and the head, and on each side the collarbone, the
-# shoulder, the elbow and the wrist, and the hip, the knee, the ankle, the ball
-# of the foot and the tip of the toes. The lengths are an adult's, as shares of
-# their height: the leg from the hip to the ankle nearly a half, and the arm to
-# the wrist under a third.
+# The skeleton of people, about 1.8 m tall with arms out, from the hips up the
+# spine to the head and down each arm to the wrist and leg to the toe tip, in
+# adult shares of height, the leg nearly half and the arm under a third.
 joints {
   name: "Hips"
   at { y: 1.0 }
@@ -1912,10 +1914,9 @@ run {
   arms_back: 14
 }
 
-# Struck, the figure jerks back, doubles over, its knees give way, and it sits
-# down hard, rolls onto its back, and lies there, its arms out, its head to one
-# side, and its blade along the ground. The ground holds it up, so the keys go
-# lower than it can.
+# Struck, the figure jerks back, doubles over and sits down hard as its knees
+# give, then rolls onto its back to lie arms out, head aside, blade along the
+# ground. The ground holds it up, which lets the keys go lower than it can.
 death {
   keys {
     at_ms: 0
@@ -2230,6 +2231,7 @@ death {
 starting: 1
 attack: 5
 
+# --8<-- [start:thrust]
 skills {
   id: 1
   name: "Thrust"
@@ -2306,6 +2308,7 @@ skills {
     }
   }
 }
+# --8<-- [end:thrust]
 skills {
   id: 2
   name: "Kick"
