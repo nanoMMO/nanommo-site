@@ -56,6 +56,12 @@
         padding: 16px;
         text-align: center;
         color: var(--muted);
+        /* The line lies over the game, so the mouse goes through it to the canvas. */
+        pointer-events: none;
+      }
+      /* display: grid would otherwise keep the emptied line up once the game has loaded. */
+      #status[hidden] {
+        display: none;
       }
     </style>
   </head>
