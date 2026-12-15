@@ -197,6 +197,14 @@ skins: 0xDEAA80FF
 skins: 0xC48A62FF
 skins: 0xA06C4CFF
 skins: 0x80543AFF
+# Four more, which the swatches put among the six by how light they are:
+# rosy, olive, a deep brown and the darkest. A player's id picks from
+# the first six, as it did before there were more.
+skins: 0xE9B59CFF
+skins: 0xC9A273FF
+skins: 0x6A4230FF
+skins: 0x4A2E22FF
+skins_by_id: 6
 
 # Black, brown, red, fair and grey.
 hair_colors: 0x1C181AFF
@@ -205,91 +213,54 @@ hair_colors: 0x964224FF
 hair_colors: 0xE2BA5CFF
 hair_colors: 0x969696FF
 
-# Short, over the top and the back of the head.
+# Hair grown from code, in locks, with heights in the head's radius, 1 at the
+# crown and 0 at the eyes.
+
+# Short, falling a little over the brow and the ears.
 hairs {
   name: "Short"
-  parts {
-    shape: SHAPE_BALL
-    bone: "Head"
-    from_offset { y: 0.168 z: -0.005 }
-    size { x: 0.184 y: 0.13 z: 0.188 }
-    color: 0xFFFFFFFF
+  locks {
+    line_front: 0.5 line_temple: 0.32 line_side: -0.05 line_back: -0.55
+    end_front: 0.36 end_temple: 0.12 end_side: -0.25 end_back: -0.65
+    gravity: 0.06 width: 0.26 thickness: 0.085 taper: 1 min_length: 0.45
+    volume: 0.05 hug: 0.1 roots: 110 triangles: 800
   }
 }
-# Long, down the back of the neck as well.
+# Long, to the shoulders, and down the back.
 hairs {
   name: "Long"
-  parts {
-    shape: SHAPE_BALL
-    bone: "Head"
-    from_offset { y: 0.168 z: -0.005 }
-    size { x: 0.184 y: 0.13 z: 0.188 }
-    color: 0xFFFFFFFF
-  }
-  parts {
-    shape: SHAPE_BALL
-    bone: "Head"
-    from_offset { y: 0.06 z: -0.065 }
-    size { x: 0.178 y: 0.2 z: 0.14 }
-    color: 0xFFFFFFFF
+  locks {
+    line_front: 0.5 line_temple: 0.32 line_side: -0.05 line_back: -0.55
+    end_front: 0.36 end_temple: -0.4 end_side: -1.05 end_back: -1.8
+    gravity: 0.2 flare: 0.04 width: 0.27 thickness: 0.095 taper: 0.75
+    min_length: 0.4 volume: 0.08 hug: -0.35 roots: 130 triangles: 1400
   }
 }
-# Short, with a tail tied at the back, which hangs down.
+# Swept back and lying flat, with a tail tied at the back, which hangs down.
 hairs {
   name: "Tied back"
-  parts {
-    shape: SHAPE_BALL
-    bone: "Head"
-    from_offset { y: 0.168 z: -0.005 }
-    size { x: 0.184 y: 0.13 z: 0.188 }
-    color: 0xFFFFFFFF
-  }
-  parts {
-    shape: SHAPE_BALL
-    bone: "Head"
-    from_offset { y: 0.17 z: -0.19 }
-    size { x: 0.065 y: 0.065 z: 0.065 }
-    color: 0xFFFFFFFF
-  }
-  parts {
-    shape: SHAPE_LIMB
-    bone: "Head"
-    from_offset { y: 0.15 z: -0.215 }
-    to: "Head"
-    to_offset { y: -0.05 z: -0.24 }
-    start_radius: 0.055
-    end_radius: 0.03
-    color: 0xFFFFFFFF
+  locks {
+    line_front: 0.55 line_temple: 0.35 line_side: 0.0 line_back: -0.4
+    end_front: 0.2 end_temple: 0.0 end_side: -0.2 end_back: -0.5
+    gravity: 0.02 width: 0.3 thickness: 0.06 taper: 1 min_length: 0.5
+    volume: 0.03 hug: -1 roots: 90 triangles: 900 tail: 1.3
   }
 }
 # Short, with a beard along the jaw and the chin.
 hairs {
   name: "Short, with a beard"
-  parts {
-    shape: SHAPE_BALL
-    bone: "Head"
-    from_offset { y: 0.168 z: -0.005 }
-    size { x: 0.184 y: 0.13 z: 0.188 }
-    color: 0xFFFFFFFF
-  }
-  parts {
-    shape: SHAPE_BALL
-    bone: "Head"
-    from_offset { z: 0.06 }
-    size { x: 0.14 y: 0.07 z: 0.125 }
-    color: 0xFFFFFFFF
+  locks {
+    line_front: 0.5 line_temple: 0.32 line_side: -0.05 line_back: -0.55
+    end_front: 0.36 end_temple: 0.12 end_side: -0.25 end_back: -0.65
+    gravity: 0.06 width: 0.26 thickness: 0.085 taper: 1 min_length: 0.45
+    volume: 0.05 hug: 0.1 roots: 110 triangles: 800
+    beard: 0.08
   }
 }
 # Bald, with a beard.
 hairs {
   name: "Bald, with a beard"
-  parts {
-    shape: SHAPE_BALL
-    bone: "Head"
-    from_offset { z: 0.06 }
-    size { x: 0.14 y: 0.07 z: 0.125 }
-    color: 0xFFFFFFFF
-  }
+  locks { bald: true beard: 0.08 triangles: 300 }
 }
 # Bald.
 hairs { name: "Bald" }
@@ -1074,19 +1045,110 @@ kinds {
   }
 }
 
-spawns { kind: 1 land: "Meadows" x: -3.5 z: -3 }
-spawns { kind: 1 land: "Meadows" x: 3.5 z: -2.5 }
-spawns { kind: 1 land: "Meadows" x: 3 z: 3.5 }
+kinds {
+  id: 8
+  name: "Spider"
+  level: 1
+  max_health: 40
+  experience: 40
+  fight {
+    damage: 4
+    swing_ms: 900
+    hit_ms: 600
+    reach: 1.6
+    sight: 3
+    leash: 4
+    wander: 4
+  }
+  # The client walks its eight legs by hand (docs/spider.md), and its height
+  # is where its name goes, over its back.
+  look {
+    spider: true
+    height: 1.0
+  }
+  loot { item: 3 chance: 0.5 min: 1 max: 2 }
+  gold { min: 1 max: 4 }
+}
+kinds {
+  id: 9
+  name: "Brood Mother"
+  level: 10
+  max_health: 4000
+  experience: 600
+  respawn_ms: 120000
+  fight {
+    damage: 16
+    swing_ms: 1400
+    hit_ms: 900
+    reach: 3.5
+    sight: 8
+    leash: 20
+    wander: 2
+  }
+  # The Spider at 3.2 times its size, about 8 m across, dark and red. Its
+  # strike follows its swing.
+  look {
+    spider: true
+    height: 3.2
+    tint: 0xA85048FF
+  }
+  loot { item: 3 chance: 1 min: 2 max: 5 }
+  loot { item: 2 chance: 0.8 min: 1 max: 3 }
+  loot { item: 6 chance: 0.4 }
+  loot { item: 7 chance: 0.4 }
+  loot { item: 4 chance: 0.3 }
+  gold { min: 30 max: 70 }
+  skills {
+    id: 1
+    name: "Venom Spray"
+    shape: CONE
+    size: 8
+    arc: 60
+    telegraph_ms: 1800
+    damage: 35
+    cooldown_ms: 9000
+    range: 8
+    color: 0x7CFF4FFF
+  }
+  skills {
+    id: 2
+    name: "Web Slam"
+    shape: CIRCLE
+    size: 5
+    telegraph_ms: 2000
+    damage: 40
+    cooldown_ms: 10000
+    range: 3.5
+    color: 0xE6E6F0FF
+  }
+  # Its brood comes to its aid, three Spiders at 60% and four more at 30%.
+  phases { health: 100 skills: [ 1 ] }
+  phases {
+    health: 60
+    skills: [ 1, 2 ]
+    adds { kind: 8 count: 3 }
+  }
+  phases {
+    health: 30
+    skills: [ 1, 2 ]
+    adds { kind: 8 count: 4 }
+  }
+}
+
 spawns { kind: 2 land: "Ashlands" x: -3.5 z: -3 }
 spawns { kind: 2 land: "Ashlands" x: 3.5 z: -2.5 }
 spawns { kind: 2 land: "Ashlands" x: 3 z: 3.5 }
 # The Bone Colossus, on open ground past the gate to the Ashlands, with room
 # for a crowd round it.
 spawns { kind: 4 land: "Meadows" x: 8 z: -44 }
+# The Brood Mother, 90 m from the middle on open, nearly level ground, well
+# away from the town's wall, the lake and the Bone Colossus.
+spawns { kind: 9 land: "Meadows" x: -26 z: 86 }
 
 camps { kind: 1 land: "Meadows" count: 40 }
 camps { kind: 2 land: "Ashlands" count: 40 }
 camps { kind: 3 land: "Crypt" count: 24 }
+camps { kind: 8 land: "Meadows" count: 16 }
 
 # The skeletons' body, on the players' rig, which walks, runs and falls as
 # they do: a bone for each of a person's, and the ribs, the hips and a skull as
@@ -1806,8 +1868,10 @@ joints {
   mirrored: true
 }
 
-# Two builds: the rig as it is, and one broader at the shoulders, with its hips
-# a little wider too.
+# The builds are the rig as it is, one broader at the shoulders, with its hips a
+# little wider too, one broad with thick arms and legs, and one heavy all
+# over, round in the belly. A player's id picks from the first two, as it did
+# before there were more.
 builds { name: "Slight" }
 builds {
   name: "Broad"
@@ -1820,6 +1884,34 @@ builds {
     by { x: 0.01 }
   }
 }
+builds {
+  name: "Strong"
+  shifts {
+    joint: "LeftArm"
+    by { x: 0.06 }
+  }
+  shifts {
+    joint: "LeftUpLeg"
+    by { x: 0.015 }
+  }
+  girth: 1.15
+  limbs: 1.4
+}
+builds {
+  name: "Heavy"
+  shifts {
+    joint: "LeftArm"
+    by { x: 0.04 }
+  }
+  shifts {
+    joint: "LeftUpLeg"
+    by { x: 0.025 }
+  }
+  girth: 1.3
+  limbs: 1.25
+  belly: 1.75
+}
+builds_by_id: 2
 
 # The arms down by the sides, a little out from the body and bent a little at
 # the elbow, and the sword hand turned so the blade points ahead.
@@ -3874,6 +3966,145 @@ skills {
       kind: SHAKE from_ms: 1060 for_ms: 420
       size: 0.3
     }
+  }
+}
+# proto-file: content/world.proto
+# proto-message: nanommo.world.World
+
+# What each land has where its own entry below is silent. A part that a land
+# gives, such as its own trees or rocks, takes the place of the default's
+# whole. Lengths and heights are in metres, and shares go from 0 to 1.
+defaults {
+  # Players wade into the sea up to their knees, and no tree grows within
+  # 16 m of the middle, where they start.
+  wading: 0.4
+  clearing: 16
+  # Most trees are from 1.15 to 1.85 times a tree of the usual size, 8 in a
+  # hundred grow tall, from 2.1 to 2.9 times, and one in a hundred grows into
+  # a giant, from 3.5 to 6 times, with room round its trunk.
+  trees {
+    tall: 0.08
+    giants: 0.01
+    size { smallest: 1.15 spread: 0.7 }
+    tall_size { smallest: 2.1 spread: 0.8 }
+    giant_size { smallest: 3.5 spread: 2.5 }
+  }
+  # A rock in a square 4 m wide now and then, starting 8 m past the clearing
+  # or the town's wall, and boulders from 14 m past it. They lie more where
+  # the ground is steep, high or by the sea, and one in ten is a boulder, more
+  # on rocky ground.
+  rocks {
+    spacing: 4
+    out: 8
+    boulders_out: 14
+    chance: 0.03
+    steep: 0.35
+    high: 0.2
+    coast: 0.22
+    most: 0.85
+    boulders: 0.1
+    rocky_boulders: 0.25
+  }
+}
+
+# Green, with bays and headlands, two fjords, skerries off its coast and an
+# islet at the end of a causeway, a lake near the middle, an old wood of tall
+# trees across from it, and a town round the middle.
+lands {
+  name: "Meadows"
+  islet: 80
+  coast { warp: 70 fjords: 2 skerries: 6 }
+  # Thirty metres across, 46 m out, from a beach just over the water to a bed
+  # nearly three metres under it. Low ground near the middle is lifted out of
+  # the water to grass.
+  lake { across: 30 out: 46 beach: 0.6 bed: -2.8 dry: 0.7 }
+  # Across the middle from the lake, where a third of the trees grow tall and
+  # four in a hundred into giants, while the rest of the land's trees keep to
+  # the common size.
+  old_wood { across: 120 out: 95 tall: 0.35 giants: 0.04 }
+  # A palisade about 22 m out, bulging a fifth further out or in, on a bank
+  # from half a metre to over a metre and a half tall, with a way in 6 m wide
+  # at each of the quarters. Its logs stand in fours, 36 cm apart, leaning
+  # out and fanning a little, from 2.5 to 3.1 m tall. Four campfires burn
+  # inside.
+  town {
+    radius: 22
+    bulge: 0.22
+    bank_low: 0.5
+    bank_rise: 1.1
+    way_in: 6
+    palisade {
+      bundle: 4
+      stake_gap: 0.36
+      lean: 0.4
+      fan: 0.12
+      stake { smallest: 2.5 spread: 0.6 }
+    }
+    campfires { x: 0 z: 7 }
+    campfires { x: -11.5 z: 1.75 }
+    campfires { x: 9.5 z: -7 }
+    campfires { x: -6 z: -12.5 }
+  }
+  # Grey, with moss on their tops and earth at their feet.
+  stones {
+    color: 0x807870FF
+    top: 0x547634FF
+    top_share: 0.6
+    foot: 0x625848FF
+    foot_share: 0.35
+  }
+}
+
+# Ragged, and ridged, under a volcano with a crater of lava, where players
+# can't wade.
+lands {
+  name: "Ashlands"
+  wading: 0
+  coast { warp: 90 }
+  ridges: 9
+  volcano { x: 70 z: -120 height: 42 crater: 24 }
+  # Black glass, glossy where a face looks up, and red at the foot, over the
+  # heat underneath.
+  stones {
+    color: 0x1E1B1EFF
+    top: 0x4A4A5AFF
+    top_share: 0.45
+    foot: 0x962A12FF
+    foot_share: 0.45
+  }
+}
+
+# Long, and in steps, like the tiers of something built long ago, in an ooze
+# that players can't wade into.
+lands {
+  name: "Crypt"
+  wading: 0
+  coast { warp: 30 stretch: 1.6 }
+  terraces: 4
+  # Cold, with a pale lichen.
+  stones {
+    color: 0x686270FF
+    top: 0x788C7EFF
+    top_share: 0.3
+    foot: 0x46424AFF
+    foot_share: 0.35
+  }
+}
+
+# A field 56 m out from the middle, with room for three bases round it, and no
+# gate, in a ring of hills 120 m out.
+lands {
+  name: "Campus Martius"
+  clearing: 56
+  coast { warp: 25 }
+  ring: 120
+  # Warm and dusty, with a dry lichen.
+  stones {
+    color: 0x8E765EFF
+    top: 0xA8A068FF
+    top_share: 0.25
+    foot: 0x7C6850FF
+    foot_share: 0.3
   }
 }
         DSIG    `   GDEF°yµX  ,  ÈGPOS`)•  ô  ÊàGSUB_í  ÏÔ  BÆOS/26TØÈ œ   `cmapêü±« ü  Šcvt @ZÐ à  $fpgmU(Ž   mgasp    Ø   glyføÓ¢ "ˆ >Äheadu · aL   6hhea¡L a„   $hmtx¤;° a¨   ôloca†‚X ‚œ   ømaxp	¥l £”    name™bãò £´  ¬postØ*¬[ ¬`  Vuprep™i• t   ë        ˆ  ”      E  G z  | ¢  ¦ °  ² ¹  » Þ  à ä  æ ö  ø ü  ÿ# %A Cw y  £­ ¯¶ ¸Û Ýá ãñ óô öù ýý   "G Ii l€ ‚© ¬¾ Àã åé ëü þ   
@@ -8048,7 +8279,7 @@ msgid "Stop"
 msgstr ""
 
 #: client/death_screen.cc
-msgid "You died"
+msgid "Carpe diem"
 msgstr ""
 
 #: client/death_screen.cc
@@ -8581,7 +8812,7 @@ msgid "Nobody yet."
 msgstr ""
 
 #: client/login_screen.cc
-msgid "New character"
+msgid "Create adventurer"
 msgstr ""
 
 #: client/login_screen.cc
@@ -8606,14 +8837,6 @@ msgstr ""
 
 #: client/login_screen.cc
 msgid "Â«  Characters"
-msgstr ""
-
-#: client/login_screen.cc
-msgid "A new character"
-msgstr ""
-
-#: client/login_screen.cc
-msgid "Level 1, new to $0"
 msgstr ""
 
 #: client/login_screen.cc
@@ -8995,6 +9218,10 @@ msgstr ""
 
 #: client/menu.cc
 msgid "Cel shading"
+msgstr ""
+
+#: client/menu.cc
+msgid "Shadows"
 msgstr ""
 
 #: client/menu.cc
@@ -10423,6 +10650,30 @@ msgctxt "monster 7"
 msgid "Tower"
 msgstr ""
 
+#. A kind of monster's name.
+#: common/content/monsters.txtpb
+msgctxt "monster 8"
+msgid "Spider"
+msgstr ""
+
+#. A kind of monster's name.
+#: common/content/monsters.txtpb
+msgctxt "monster 9"
+msgid "Brood Mother"
+msgstr ""
+
+#. A monster's skill.
+#: common/content/monsters.txtpb
+msgctxt "monster 9 skill 1"
+msgid "Venom Spray"
+msgstr ""
+
+#. A monster's skill.
+#: common/content/monsters.txtpb
+msgctxt "monster 9 skill 2"
+msgid "Web Slam"
+msgstr ""
+
 #. An NPC's name.
 #: common/content/npcs.txtpb
 msgctxt "npc 1"
@@ -10619,6 +10870,18 @@ msgstr ""
 #: common/content/rig.txtpb
 msgctxt "build"
 msgid "Broad"
+msgstr ""
+
+#. A build, a character's shape.
+#: common/content/rig.txtpb
+msgctxt "build"
+msgid "Strong"
+msgstr ""
+
+#. A build, a character's shape.
+#: common/content/rig.txtpb
+msgctxt "build"
+msgid "Heavy"
 msgstr ""
 # nanoMMO in Romanian. It doesn't address the player, so it picks neither
 # "tu" nor "dumneavoastrÄƒ": a button is a noun, and a sentence impersonal,
@@ -10882,10 +11145,9 @@ msgstr "FÄƒurire"
 msgid "Stop"
 msgstr "Oprire"
 
-# To check: the death screen's title; or "Moarte", which is shorter?
 #: client/death_screen.cc
-msgid "You died"
-msgstr "Personajul a murit"
+msgid "Carpe diem"
+msgstr "Carpe diem"
 
 #: client/death_screen.cc
 msgid "Respawn"
@@ -11422,8 +11684,8 @@ msgid "Nobody yet."
 msgstr "Nimeni Ã®ncÄƒ."
 
 #: client/login_screen.cc
-msgid "New character"
-msgstr "Personaj nou"
+msgid "Create adventurer"
+msgstr "Creare aventurier"
 
 #: client/login_screen.cc
 msgid "$0 is the most a world has room for."
@@ -11448,14 +11710,6 @@ msgstr "PÄƒstrare"
 #: client/login_screen.cc
 msgid "Â«  Characters"
 msgstr "Â«  Personaje"
-
-#: client/login_screen.cc
-msgid "A new character"
-msgstr "Un personaj nou"
-
-#: client/login_screen.cc
-msgid "Level 1, new to $0"
-msgstr "Nivelul 1, nou Ã®n $0"
 
 #: client/login_screen.cc
 msgid "Their name"
@@ -11842,6 +12096,10 @@ msgstr "StrÄƒlucire"
 #: client/menu.cc
 msgid "Cel shading"
 msgstr "Stil de desen animat"
+
+#: client/menu.cc
+msgid "Shadows"
+msgstr "Umbre"
 
 #: client/menu.cc
 msgid "Anti-aliasing"
@@ -13334,6 +13592,30 @@ msgctxt "monster 7"
 msgid "Tower"
 msgstr "Turn"
 
+#. A kind of monster's name.
+#: common/content/monsters.txtpb
+msgctxt "monster 8"
+msgid "Spider"
+msgstr "PÄƒianjen"
+
+#. A kind of monster's name.
+#: common/content/monsters.txtpb
+msgctxt "monster 9"
+msgid "Brood Mother"
+msgstr "Mama pÄƒianjenilor"
+
+#. A monster's skill.
+#: common/content/monsters.txtpb
+msgctxt "monster 9 skill 1"
+msgid "Venom Spray"
+msgstr "Jet de venin"
+
+#. A monster's skill.
+#: common/content/monsters.txtpb
+msgctxt "monster 9 skill 2"
+msgid "Web Slam"
+msgstr "IzbiturÄƒ de pÃ¢nzÄƒ"
+
 #. An NPC's name.
 #: common/content/npcs.txtpb
 msgctxt "npc 1"
@@ -13534,6 +13816,27 @@ msgstr "Zvelt"
 msgctxt "build"
 msgid "Broad"
 msgstr "Robust"
+
+#. A build, a character's shape.
+#: common/content/rig.txtpb
+msgctxt "build"
+msgid "Strong"
+msgstr "Puternic"
+
+#. A build, a character's shape.
+#: common/content/rig.txtpb
+msgctxt "build"
+msgid "Heavy"
+msgstr "Masiv"
+
+#~ msgid "New character"
+#~ msgstr "Personaj nou"
+
+#~ msgid "A new character"
+#~ msgstr "Un personaj nou"
+
+#~ msgid "Level 1, new to $0"
+#~ msgstr "Nivelul 1, nou Ã®n $0"
 
 #~ msgid "Your account"
 #~ msgstr "Cont"
