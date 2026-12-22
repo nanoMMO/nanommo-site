@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://nanommo.nenuadrian.com/sitemap.xml
+Sitemap: https://nanommo.github.io/sitemap.xml

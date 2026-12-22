@@ -1,6 +1,6 @@
-# nanommo.nenuadrian.com
+# nanommo.github.io
 
-[![Pages](https://github.com/nenuadrian/nanommo-site/actions/workflows/pages/pages-build-deployment/badge.svg)](https://github.com/nenuadrian/nanommo-site/actions/workflows/pages/pages-build-deployment)
+[![Pages](https://github.com/nanoMMO/nanommo.github.io/actions/workflows/pages/pages-build-deployment/badge.svg)](https://github.com/nanoMMO/nanommo.github.io/actions/workflows/pages/pages-build-deployment)
 [![CI](https://github.com/nenuadrian/nanoMMO/actions/workflows/ci.yml/badge.svg)](https://github.com/nenuadrian/nanoMMO/actions/workflows/ci.yml)
 [![Stars](https://img.shields.io/github/stars/nenuadrian/nanoMMO?style=flat&logo=github&label=stars)](https://github.com/nenuadrian/nanoMMO)
 
@@ -8,5 +8,5 @@ The built website for nanoMMO, an MMO being built from scratch in C++ in a YouTu
 what's here.
 
 - The code: [nenuadrian/nanoMMO](https://github.com/nenuadrian/nanoMMO)
-- The website: [nanommo.nenuadrian.com](https://nanommo.nenuadrian.com)
+- The website: [nanommo.github.io](https://nanommo.github.io)
 - The episodes: [the playlist on YouTube](https://www.youtube.com/playlist?list=PLJcOiy0pkaG4)

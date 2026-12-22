@@ -2,13 +2,13 @@
   "name": "nanoMMO",
   "title": "Building nanoMMO: The Engineering Series",
   "description": "A devlog of an MMO being built from scratch in C++, with the engineering and the hard parts out in the open.",
-  "cover": "https://nanommo.nenuadrian.com/cover.webp?v=1eb3f4a32f",
-  "url": "https://nanommo.nenuadrian.com/",
+  "cover": "https://nanommo.github.io/cover.webp?v=1eb3f4a32f",
+  "url": "https://nanommo.github.io/",
   "episodes": 100,
   "hours": 68,
   "latest": {
     "title": "Adding factions to an MMORPG",
-    "url": "https://nanommo.nenuadrian.com/ep097-factions/",
-    "thumb": "https://nanommo.nenuadrian.com/thumbs/ep097-factions.webp"
+    "url": "https://nanommo.github.io/ep097-factions/",
+    "thumb": "https://nanommo.github.io/thumbs/ep097-factions.webp"
   }
 }
