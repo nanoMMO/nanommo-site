@@ -21,7 +21,7 @@
       * {
         box-sizing: border-box;
       }
-      /* The page fits the window and never scrolls, so Space (the attack) and the arrows don't move
+      /* The page fits the window and never scrolls, so Space (the jump) and the arrows don't move
          it, while the game still gets the space in "correct horse". */
       html,
       body {
@@ -73,7 +73,7 @@
     <script>
       // The build's commit, which scripts/play-page.sh writes here, goes on the three files' addresses,
       // so a cache can't hand the page one file of a new build with another of the last one.
-      var build = 'b3e1d7b574b7';
+      var build = '95e2597d823b';
       var statusLine = document.getElementById('status');
       var canvas = document.getElementById('canvas');
       var Module = {
