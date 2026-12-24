@@ -262,11 +262,8 @@ body {
 }
 
 /* Motion, kept small: cards and topics rise a little when pointed at, without a glow (Adrian,
-   2026-12-13), the dev log's rows slide, its older episodes open smoothly, and sections rise into
-   place as they scroll in. None of it for anyone who asks for less motion. */
-:root {
-  interpolate-size: allow-keywords;
-}
+   2026-12-13), and sections rise into place as they scroll in. None of it for anyone who asks for
+   less motion. */
 .cards > li,
 #by-topic ~ .topics > li {
   transition: transform 180ms ease;
@@ -275,16 +272,6 @@ body {
 #by-topic ~ .topics > li:hover {
   transform: translateY(-4px);
 }
-.devlog details::details-content {
-  block-size: 0;
-  overflow: hidden;
-  transition:
-    block-size 320ms ease,
-    content-visibility 320ms allow-discrete;
-}
-.devlog details[open]::details-content {
-  block-size: auto;
-}
 @keyframes rise {
   from {
     opacity: 0;
@@ -292,7 +279,6 @@ body {
   }
 }
 @supports (animation-timeline: view()) {
-  .devlog .entry,
   .choices .panel,
   .cards > li,
   #by-topic ~ .topics > li {
@@ -304,21 +290,18 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .cards > li,
   #by-topic ~ .topics > li,
-  .devlog .entry,
-  .choices .panel,
-  .devlog details::details-content {
+  .choices .panel {
     animation: none !important;
     transition: none !important;
     transform: none !important;
   }
 }
 
-/* The hero's buttons and the dev log's Earlier episodes (site/components/) as aphrodite's .button,
+/* The hero's buttons (site/components/HomeHero.astro) as aphrodite's .button,
    flat, with square corners and the play button's hard shadow, which they sink into while they're
    pressed, still in the game's carved capitals. */
 .actions .primary,
-.actions .secondary,
-.devlog .more span {
+.actions .secondary {
   clip-path: none !important;
   border: 0 !important;
   text-shadow: none !important;
@@ -336,27 +319,23 @@ body {
 .actions .primary:hover {
   background: var(--button-hover) !important;
 }
-.actions .secondary,
-.devlog .more span {
+.actions .secondary {
   color: var(--button-2-fg) !important;
   background: var(--button-2-bg) !important;
   box-shadow: 4px 4px 0 var(--button-2-shadow) !important;
 }
-.actions .secondary:hover,
-.devlog .more:hover span {
+.actions .secondary:hover {
   color: var(--button-2-fg) !important;
   background: var(--button-2-hover) !important;
 }
 .actions .primary:active,
-.actions .secondary:active,
-.devlog .more:active span {
+.actions .secondary:active {
   translate: 4px 4px;
   box-shadow: none !important;
 }
 @media (prefers-reduced-motion: reduce) {
   .actions .primary,
-  .actions .secondary,
-  .devlog .more span {
+  .actions .secondary {
     transition: none !important;
   }
 }
