@@ -1,15 +1,15 @@
 <!doctype html>
 <!--
-  nanoMMO in a browser, offline: the game's client built as WebAssembly (the web preset, episode 76),
-  running the world's rules in the page (episodes 77 and 78). scripts/play-page.sh copies the build's
-  three files next to this page from the game at `released`; this page stands in for Emscripten's own.
+  nanoMMO in a browser, the game's client built as WebAssembly (the web preset, episode 76), on the
+  live server. scripts/play-page.sh copies the build's three files next to this page from the game at
+  `released`. This page stands in for the game's client/ports/web/shell.html.
 -->
 <html lang="en-GB">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=overlays-content" />
     <title>Play nanoMMO in your browser</title>
-    <meta name="description" content="nanoMMO's C++ client, built as WebAssembly, playing offline in your browser: the world's rules run in the page." />
+    <meta name="description" content="nanoMMO's C++ client, built as WebAssembly. Make an account and play on the live server from your browser." />
     <link rel="icon" href="/favicon.svg" />
     <style>
       :root {
@@ -47,6 +47,42 @@
         width: 100% !important;
         height: 100% !important;
         outline: none;
+        touch-action: none;
+        -webkit-user-select: none;
+        user-select: none;
+        -webkit-touch-callout: none;
+      }
+      /* The client reads the safe area of a phone's screen from it. */
+      #safe-area {
+        position: fixed;
+        inset: 0;
+        padding: env(safe-area-inset-top) env(safe-area-inset-right)
+          env(safe-area-inset-bottom) env(safe-area-inset-left);
+        visibility: hidden;
+        pointer-events: none;
+      }
+      /* Where a phone's keyboard types, as for the login. */
+      #text-bar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 44px;
+        padding: 0 max(12px, env(safe-area-inset-right)) 0 max(12px, env(safe-area-inset-left));
+        border: 0;
+        border-bottom: 2px solid #8a6226;
+        outline: none;
+        background: #1e0e11;
+        color: #f3e9dc;
+        caret-color: #ffd34d;
+        /* Phones zoom in on a focused input below 16 px. */
+        font: 16px system-ui, -apple-system, sans-serif;
+      }
+      #text-bar::placeholder {
+        color: #8f7b70;
+      }
+      #text-bar[hidden] {
+        display: none;
       }
       #status {
         position: absolute;
@@ -70,7 +106,23 @@
         <canvas id="canvas" tabindex="-1" oncontextmenu="event.preventDefault()"></canvas>
         <div id="status">Loading…</div>
     </div>
+    <div id="safe-area"></div>
+    <input
+      id="text-bar"
+      hidden
+      autocomplete="off"
+      autocapitalize="off"
+      autocorrect="off"
+      spellcheck="false"
+      enterkeyhint="done"
+    />
     <script>
+      // The client logs in through the gateway in the page's address, and plays offline without one.
+      var address = new URL(window.location.href);
+      if (!address.searchParams.get('gateway') && address.searchParams.get('offline') !== '1') {
+        address.searchParams.set('gateway', 'wss://79.72.78.254');
+        history.replaceState(null, '', address);
+      }
       // The build's commit, which scripts/play-page.sh writes here, goes on the three files' addresses,
       // so a cache can't hand the page one file of a new build with another of the last one.
       var build = '95e2597d823b';
